@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: sans-serif;
+      width: 280px;
+      background: #212121;
+      color: #f1f1f1;
+      margin: 0;
+      padding: 0;
+    }
+    .content {
+      padding: 12px;
+    }
+    h3 {
+      margin: 16px 0 10px;
+      font-size: 14px;
+      color: #65b5a3;
+      border-bottom: 1px solid #333;
+      padding-bottom: 4px;
+    }
+    input:focus {
+      outline: 1px solid #65b5a3;
+    }
+    input {
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+      background: #2b2b2b;
+      color: #fff;
+      font-size: 13px;
+    }
+    #inputRow {
+      display: flex;
+      margin-bottom: 12px;
+    }
+    #topicInput {
+      flex: 1;
+      border-radius: 4px 0 0 4px;
+    }
+    #addBtn {
+      outline: 1px solid #65b5a3;
+      background: #65b5a3;
+      color: #212121;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+    #addBtn:hover {
+      background: #4ea48f;
+    }
+    ul {
+      padding: 0;
+      list-style: none;
+      margin: 0;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      background: #2b2b2b;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .btnIcon {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #65b5a3;
+      font-size: 14px;
+      margin-left: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btnIcon:hover {
+      color: #ff3b3b;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid #333;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header h4 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: bold;
+      color: #f1f1f1;
+    }
+    .footer {
+      display: none;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-top: 1px solid #333;
+      color: #ff6b6b;
+      min-height: 18px;
+      background: #2b2b2b;
+    }
+    #settingsPage {
+      display: none;
+      margin-top: -10px;
+      margin-bottom: 10px;
+    }
+    .settings-label {
+      font-size: 12px;
+      color: #65b5a3;
+      margin-bottom: 6px;
+      display: block;
+    }
+    #serverInput {
+      width: 94%;
+      margin-bottom: 12px;
+    }
+    #saveServerBtn {
+      background: #65b5a3;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+    #saveServerBtn:hover {
+      background: #4ea48f;
+    }
+    #settingsBtn {
+      border-radius: 100%;
+      border: 1px solid #65b5a3;
+      cursor: pointer;
+      width: 30px;
+      height: 30px;
+      background: #2b2b2b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #backBtn {
+      margin-left: 10px;
+      margin-top: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      color: #65b5a3;
+      text-decoration: underline;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-left">
+      <img src="icons/icon2.svg" width="24" height="24" alt="ntfy" />
+      <h4>Ntfy</h4>
+    </div>
+    <button id="settingsBtn">
+      <img width="18" height="18" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAACHklEQVR4nO2WzU5UQRCFJ6wGEyILeAEzs9GQ4SUMMRFX8Aqy8I/gwjA+g7wE/rCHvTITX8GfNzAzRhRI0DjymcLTWlb6jvfeIS6MJ5lkulJVp7tun6puNP6jAMB0WL8E+uN8JgZwFxgB17Vu8wtt2W7I5855EndFcgTsA4eO2P73gGOtNychmtUp54AmsEd57ClmHrhnuaoQG6nhIzCgOgaKpVLp+XHSg0zCV5YIWHC2BdleZ/w/WK4qxNPA0CU4UfIp53MGt55SaT+HkzfLlrgbvukX4GrG9zdiZ19STMIu8LCw5MAFySHiHbBagXhVMRFfC3UOLEsyCX4jL4BF4BKw4+w7si3KJxd7lHrAuHKbThM2gJvuZo+ChhMOHdFAMRabsP8n0nZIfNnp+pHKZfgGbOt36kq5lXQLXAkbaxeRWu+NmAk+72XfdrbHsg2D70wmXz9H3C9BPJyQuFd06taYUm+5Up+K8EmFUreqXK77wFqNy7Wm2PEnTdBo83KyS5TwHOhIOs+c/alsHfnkYo8td6NGA1nJ+J8hY18paCAj4ygit368qTaXYO1vqQLxtUzLfADcypKG4GYYh9b410sMiY1AWm5IlBiLb7QB+54JHdneZvxtJs//TPyXHgIHdR4Cs8Dtmk+fXcXMKcfF0sSZjdiFQ1LrBS1/kvaTDLu1iSK0c5PDcuZ523IjdVTq9k74oO/HjnTuD/rGv4TvELh8j9lLcT0AAAAASUVORK5CYII=" alt="gear">
+    </button>
+  </div>
+
+  <div id="mainPage" class="content">
+    <div id="inputRow">
+      <input id="topicInput" placeholder="Enter topic" />
+      <button id="addBtn">Add</button>
+    </div>
+    <h3>Subscribed Topics</h3>
+    <ul id="topicsList"></ul>
+  </div>
+
+  <div id="settingsPage" class="content">
+    <h3>Settings</h3>
+    <label class="settings-label" for="serverInput">Server URL</label>
+    <input id="serverInput" placeholder="https://ntfy.sh" />
+    <button id="saveServerBtn">Save</button>
+    <button id="backBtn">Back</button>
+  </div>
+
+  <div id="footer" class="footer"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
