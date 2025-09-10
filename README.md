@@ -24,9 +24,9 @@ A browser extension that brings NTFY notifications to your desktop. Subscribe to
 3. Click "Load unpacked" and select this directory
 4. The extension should now be installed and ready to use
 
-### From Web Store (Coming Soon)
+### From Web Store
 
-The extension will be available on browser extension stores once published.
+The extension is available on firefox extension stores - https://addons.mozilla.org/en-US/firefox/addon/ntfy/.
 
 ## Usage
 
@@ -54,13 +54,6 @@ By default, the extension connects to `https://ntfy.sh`. To use your own NTFY se
 2. Enter your server URL (must be HTTPS, except for localhost)
 3. Click "Save"
 4. The extension will reconnect all topics to the new server
-
-### Supported Server URLs
-
-- `https://ntfy.sh` (default)
-- `https://your-ntfy-server.com`
-- `http://localhost:2586` (for local development)
-- `http://127.0.0.1:2586` (for local development)
 
 ## Development
 

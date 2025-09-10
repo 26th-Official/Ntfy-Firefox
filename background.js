@@ -3,11 +3,6 @@ const sockets = {};           // topic -> WebSocket
 let activeTopics = new Set(); // topics user wants
 let serverUrl = "https://ntfy.sh"; // default server
 
-// Load server URL at startup
-browser.storage.local.get("serverUrl").then((res) => {
-  if (res.serverUrl) serverUrl = res.serverUrl;
-});
-
 // Build full WebSocket URL for a topic
 function wsUrl(topic) {
   return serverUrl.replace(/^http/, "ws") + `/${topic}/ws`;
@@ -18,7 +13,7 @@ function connectTopic(topic) {
   activeTopics.add(topic);
 
   const url = wsUrl(topic);
-  console.log("Connecting to", url);
+  console.log("Connecting to", url, "with server:", serverUrl);
 
   const ws = new WebSocket(url);
   sockets[topic] = ws;
@@ -88,7 +83,25 @@ browser.runtime.onMessage.addListener((msg) => {
   }
 });
 
-// Initialize on startup
-browser.storage.local.get("topics").then((res) => {
-  (res.topics || []).forEach(connectTopic);
-});
+// Initialize on startup - load server URL first, then connect to topics
+async function initializeOnStartup() {
+  try {
+    // Load server URL first
+    const serverData = await browser.storage.local.get("serverUrl");
+    if (serverData.serverUrl) {
+      serverUrl = serverData.serverUrl;
+    }
+    console.log("Initialized with server URL:", serverUrl);
+    
+    // Now load and connect to topics
+    const topicsData = await browser.storage.local.get("topics");
+    const topics = topicsData.topics || [];
+    console.log("Connecting to", topics.length, "topics:", topics);
+    topics.forEach(connectTopic);
+  } catch (error) {
+    console.error("Failed to initialize on startup:", error);
+  }
+}
+
+// Start initialization
+initializeOnStartup();
