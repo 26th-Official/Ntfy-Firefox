@@ -22,12 +22,15 @@ function connectTopic(topic) {
     try {
       const data = JSON.parse(event.data);
       if (data.event === "message" && data.time > startupTime) {
-        browser.notifications.create({
+        const notificationId = data.sequence_id || data.id;
+        browser.notifications.create(notificationId, {
           type: "basic",
           iconUrl: browser.runtime.getURL("icons/icon.png"),
           title: data.topic || topic,
           message: data.message || ""
         });
+      } else if (data.event === "message_clear" && data.sequence_id) {
+        browser.notifications.clear(data.sequence_id);
       }
     } catch (e) {
       console.error("Invalid JSON:", event.data, e);
